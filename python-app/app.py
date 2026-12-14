@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 import requests
 from flask import Flask, jsonify, request
 
-VERSION = '1.0'
+VERSION = '2.0'
 MAX_SECONDS = 15
 
 app = Flask(__name__)
