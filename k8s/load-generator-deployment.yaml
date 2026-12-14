@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: python-load-generator
-          image: ivandmnks/python-homework:1.0
+          image: ivandmnks/python-homework:2.0
           imagePullPolicy: IfNotPresent
           env:
             - name: APP_MODE
