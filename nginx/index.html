@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <title>Kubernetes homework</title>
+</head>
+<body>
+  <h1>Kubernetes homework</h1>
+  <p>Kétrétegű webalkalmazás: Nginx frontend + Python backend</p>
+  <button id="msg">Üzenet lekérése</button>
+  <button id="info">Backend információ</button>
+  <button id="compute">CPU-igényes számítás (5 mp)</button>
+  <pre id="out"></pre>
+  <script>
+    async function call(path) {
+      const out = document.getElementById('out');
+      out.textContent = 'Betöltés...';
+      try {
+        const r = await fetch(path);
+        out.textContent = await r.text();
+      } catch (e) {
+        out.textContent = 'Hiba: ' + e;
+      }
+    }
+    document.getElementById('msg').onclick = () => call('/api/message');
+    document.getElementById('info').onclick = () => call('/api/info');
+    document.getElementById('compute').onclick = () => call('/api/compute?seconds=5');
+  </script>
+</body>
+</html>
