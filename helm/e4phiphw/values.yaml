@@ -22,7 +22,7 @@ nginx:
   image:
     repository: nginx
     tag: '1.27'
-    replicas: 1
+  replicas: 1
   service:
     type: NodePort
     port: 80
